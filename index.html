@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Ekstrakurikuler Pramuka - SMA Negeri 1 Lumajang</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            owl: {
+              navy: '#0F172A',      // Biru Tua / Midnight Navy
+              deep: '#1E3A8A',      // Biru Royal Gelap
+              royal: '#2563EB',     // Biru Royal Utama
+              sky: '#38BDF8',       // Biru Langit Aksen
+              ice: '#F0F9FF',       // Latar Biru Muda Lembut
+              mist: '#E0F2FE',      // Aksen Biru Kabut
+            }
+          }
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-owl-ice/70 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification (Pengganti alert bawaan browser) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Modal Konfirmasi Hapus / Reset (Pengganti confirm bawaan browser) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 transform transition-all">
+      <div class="flex items-center gap-3 text-rose-700 mb-3">
+        <div class="p-2.5 bg-rose-50 rounded-xl border border-rose-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">Konfirmasi Hapus</h3>
+      </div>
+      <p id="modal-message" class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Apakah Anda yakin ingin menghapus data pendaftar ini? Tindakan ini tidak dapat dibatalkan.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+          Batal
+        </button>
+        <button id="modal-confirm-btn" type="button" class="px-4 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs transition cursor-pointer">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Resmi Pramuka SMA Negeri 1 Lumajang (Tema Biru & Ikon Owl) -->
+  <header class="bg-gradient-to-br from-[#09152B] via-[#1E3A8A] to-[#2563EB] text-white shadow-lg border-b-4 border-sky-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="max-w-2xl">
+          <!-- Badge Gugus Depan / Ambalan -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-400/20 text-sky-200 border border-sky-300/30 mb-4">
+            <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+            Gerakan Pramuka Gugus Depan Lumajang 07.117 - 07.118 Kertoadirejo, Pangkalalan SMA Negeri 1 Lumajang
+          </div>
+
+          <div class="flex items-start sm:items-center gap-4">
+            <!-- Emblem Ikon Burung Hantu (Owl) Utama -->
+            <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b from-sky-300 to-sky-500 p-0.5 shadow-xl">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/90 flex items-center justify-center">
+                <svg class="w-11 h-11 sm:w-14 sm:h-14 text-sky-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ikon Burung Hantu">
+                  <!-- Telinga / Jambul Owl -->
+                  <path d="M18 14L24 20H40L46 14L44 24C47 28 48 33 48 39C48 49 41 56 32 56C23 56 16 49 16 39C16 33 17 28 20 24L18 14Z" fill="#1E3A8A" stroke="#7DD3FC" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Lingkar Wajah / Mata Owl -->
+                  <circle cx="25.5" cy="30" r="6.5" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>
+                  <circle cx="38.5" cy="30" r="6.5" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>
+                  <!-- Bola Mata Bersinar -->
+                  <circle cx="25.5" cy="30" r="2.6" fill="#E0F2FE"/>
+                  <circle cx="38.5" cy="30" r="2.6" fill="#E0F2FE"/>
+                  <circle cx="26.4" cy="29.1" r="0.9" fill="#0284C7"/>
+                  <circle cx="39.4" cy="29.1" r="0.9" fill="#0284C7"/>
+                  <!-- Paruh Owl -->
+                  <path d="M32 33.5L29.2 38L32 41L34.8 38L32 33.5Z" fill="#38BDF8"/>
+                  <!-- Pola Bulu Dada -->
+                  <path d="M25 45C27 47 29.5 47 32 45C34.5 47 37 47 39 45" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M27 49.5C29 51 30.5 51 32 49.5C33.5 51 35 51 37 49.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Sayap Samping -->
+                  <path d="M16 35C13 38 13 44 17 48" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M48 35C51 38 51 44 47 48" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+                PENDAFTARAN EKSTRAKURIKULER PRAMUKA
+              </h1>
+              <p class="text-lg sm:text-2xl font-bold text-sky-300 tracking-wide mt-1">
+                SMA NEGERI 1 LUMAJANG
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+            Wadah pembinaan karakter, kebijaksanaan, kepemimpinan, kedisiplinan, dan kepanduan bagi Pramuka Penegak SMA Negeri 1 Lumajang. Pilih peminatan/krida di bawah ini dan lengkapi formulir pendaftaran anggota baru.
+          </p>
+
+          <!-- Info Jadwal & Lokasi Singkat -->
+          <div class="mt-5 flex flex-wrap gap-3 text-xs text-sky-100">
+            <span class="inline-flex items-center gap-1.5 bg-slate-950/35 px-3 py-1.5 rounded-lg border border-sky-300/20">
+              🗓️ Latihan Rutin: Setiap Hari Jumat, Sepulang Sekolah
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-slate-950/35 px-3 py-1.5 rounded-lg border border-sky-300/20">
+              📍Sanggar Pramuka SMAN 1 Lumajang
+            </span>
+          </div>
+        </div>
+
+        <!-- Kotak Kebijaksanaan Owl / Aksi Cepat -->
+        <div class="bg-slate-950/30 backdrop-blur-xs border border-sky-300/25 rounded-2xl p-5 sm:p-6 max-w-sm w-full">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-sky-400 text-slate-950 flex items-center justify-center shadow-md">
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 14L24 20H40L46 14L44 24C47 28 48 33 48 39C48 49 41 56 32 56C23 56 16 49 16 39C16 33 17 28 20 24L18 14Z" fill="#0F172A"/>
+                <circle cx="25.5" cy="30" r="6" fill="#38BDF8"/>
+                <circle cx="38.5" cy="30" r="6" fill="#38BDF8"/>
+                <circle cx="25.5" cy="30" r="2.5" fill="#0F172A"/>
+                <circle cx="38.5" cy="30" r="2.5" fill="#0F172A"/>
+                <path d="M32 34L29.5 38L32 41L34.5 38L32 34Z" fill="#F8FAFC"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-sky-300 font-bold">Satyaku Kudarmakan</p>
+              <p class="text-sm font-semibold text-white">Darmaku Kubaktikan</p>
+            </div>
+          </div>
+          <p class="text-xs text-blue-100/90 leading-relaxed mb-4">
+            Terbuka untuk siswa-siswi kelas X, XI, SMA Negeri 1 Lumajang Tahun Ajaran 2027/2028.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a href="#pilihan-krida" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition">
+              Pilih Peminatan
+            </a>
+            <a href="#form-pendaftaran" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-sky-200/25 font-semibold text-xs sm:text-sm transition">
+              Isi Formulir
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+    <!-- Bagian 1: Kartu Pilihan Peminatan / Bidang Pramuka -->
+    <section id="pilihan-krida" aria-labelledby="judul-krida">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-owl-royal">Langkah 1</span>
+          <h2 id="judul-krida" class="text-xl sm:text-2xl font-bold text-owl-navy">
+            Pilih Jalur / Bidang Peminatan Pramuka
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Klik salah satu kartu di bawah untuk mengisi otomatis <strong>Pilihan Ekstrakurikuler Utama</strong> pada formulir.
+          </p>
+        </div>
+        <span id="selected-badge-info" class="text-xs font-semibold text-owl-deep bg-sky-100 border border-sky-300 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
+          Terpilih: Pramuka (Wajib/Reguler)
+        </span>
+      </div>
+
+      <!-- Grid Kartu Bidang Pramuka -->
+      <div id="krida-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Kartu dirender dinamis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Bagian 2: Form Pendaftaran & Hasil Rekap -->
+    <section id="form-pendaftaran" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Kolom Kiri: Formulir Pendaftaran -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-blue-100 p-6 sm:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-owl-royal">Langkah 2</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-owl-navy mt-0.5">Formulir Pendaftaran Anggota</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Lengkapi identitas diri dengan benar. Kolom bertanda <span class="text-rose-600 font-bold">*</span> wajib diisi.
+          </p>
+        </div>
+
+        <form id="registration-form" novalidate class="space-y-5">
+          <!-- Nama Siswa -->
+          <div>
+            <label for="nama" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Nama Lengkap Siswa <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Contoh: Muhammad Rizky Pratama"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              required
+            />
+            <p id="error-nama" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+          </div>
+
+          <!-- Grid Kelas & NIS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Kelas -->
+            <div>
+              <label for="kelas" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Kelas <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="kelas"
+                name="kelas"
+                list="daftar-kelas-saran"
+                placeholder="Contoh: X-1 / XI-4 / XII-2"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                required
+              />
+              <datalist id="daftar-kelas-saran">
+                <option value="X-A"></option>
+                <option value="X-B"></option>
+                <option value="X-C"></option>
+                <option value="X-D"></option>
+                <option value="X-E"></option>
+                <option value="X-F"></option>
+                <option value="X-G"></option>
+                <option value="X-H"></option>
+                <option value="X-I"></option>
+                <option value="X-J"></option>
+                <option value="XI-A"></option>
+                <option value="XI-B"></option>
+                <option value="XI-C"></option>
+                <option value="XI-D"></option>
+                <option value="XI-E"></option>
+                <option value="XI-F"></option>
+                <option value="XI-G"></option>
+                <option value="XI-H"></option>
+                <option value="XI-I"></option>
+              </datalist>
+              <p id="error-kelas" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <!-- NIS -->
+            <div>
+              <label for="nis" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                NIS (Nomor Induk Siswa) <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="nis"
+                name="nis"
+                placeholder="Contoh: 18452"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                required
+              />
+              <p id="error-nis" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+          </div>
+
+          <!-- No. HP / WhatsApp -->
+          <div>
+            <label for="noHp" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              No. HP / WhatsApp Aktif <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="tel"
+              inputmode="tel"
+              id="noHp"
+              name="noHp"
+              placeholder="Contoh: 081234567890"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              required
+            />
+            <p class="mt-1 text-xs text-slate-400">Masukkan 10–14 digit angka nomor HP Indonesia (contoh: 0812xxxx atau 62812xxxx).</p>
+            <p id="error-noHp" class="hidden mt-1 text-xs font-medium text-rose-600"></p>
+          </div>
+
+          <!-- Grid Pilihan Utama & Pilihan Cadangan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Pilihan Ekstrakurikuler Utama -->
+            <div>
+              <label for="ekskulUtama" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Pilihan Ekstrakurikuler Utama <span class="text-rose-600">*</span>
+              </label>
+              <select
+                id="ekskulUtama"
+                name="ekskulUtama"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                required
+              >
+                <!-- Opsi diisi oleh JavaScript dengan default Pramuka (Wajib/Reguler) -->
+              </select>
+              <p id="error-ekskulUtama" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <!-- Pilihan Cadangan -->
+            <div>
+              <label for="ekskulCadangan" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Pilihan Cadangan <span class="text-slate-400 font-normal">(Opsional)</span>
+              </label>
+              <select
+                id="ekskulCadangan"
+                name="ekskulCadangan"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              >
+                <option value="Tidak Ada">Tidak Ada</option>
+                <option value="Paskibra">Paskibra</option>
+                <option value="PMR (Palang Merah Remaja)">PMR (Palang Merah Remaja)</option>
+                <option value="Futsal">Futsal</option>
+                <option value="Basket">Basket</option>
+                <option value="Karya Ilmiah Remaja (KIR)">Karya Ilmiah Remaja (KIR)</option>
+                <option value="Paduan Suara">Paduan Suara</option>
+              </select>
+              <p id="error-ekskulCadangan" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+          </div>
+
+          <!-- Alasan Singkat Bergabung -->
+          <div>
+            <label for="alasan" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Alasan Singkat Bergabung <span class="text-rose-600">*</span>
+            </label>
+            <textarea
+              id="alasan"
+              name="alasan"
+              rows="3"
+              placeholder="Tuliskan motivasi, minat, atau pengalaman kepramukaanmu di SMP sebelumnya..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition resize-y"
+              required
+            ></textarea>
+            <p id="error-alasan" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+          </div>
+
+          <!-- Tombol Aksi Form -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button
+              type="submit"
+              class="flex-1 bg-owl-deep hover:bg-owl-royal active:bg-owl-navy text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer border-b-2 border-sky-400"
+            >
+              <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Daftar Sekarang
+            </button>
+            <button
+              type="button"
+              id="reset-form-btn"
+              class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-sm transition cursor-pointer"
+            >
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Kolom Kanan: Kartu Rekap Pendaftaran Berhasil & Informasi Ambalan -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Kotak Sukses & Rekap Pendaftaran (Muncul otomatis setelah submit sukses) -->
+        <div id="success-summary-box" class="hidden bg-sky-50 border-2 border-sky-400 rounded-2xl p-6 shadow-md transition-all">
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 bg-owl-royal text-white rounded-xl shrink-0 shadow-xs">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-owl-deep bg-sky-200/80 px-2 py-0.5 rounded-md mb-1">
+                Bukti Pendaftaran
+              </span>
+              <h3 class="text-lg font-bold text-owl-navy">Pendaftaran Berhasil Dikirim!</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                Selamat bergabung di Gerakan Pramuka SMA Negeri 1 Lumajang. Berikut rekap data pendaftaranmu:
+              </p>
+            </div>
+          </div>
+
+          <div id="summary-details" class="mt-5 bg-white rounded-xl p-4 border border-sky-200 space-y-2.5 text-sm shadow-2xs">
+            <!-- Isi ringkasan diisi dinamis oleh JavaScript -->
+          </div>
+
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-xs text-owl-deep font-semibold">✓ Tersimpan di riwayat lokal</span>
+            <button
+              type="button"
+              id="close-summary-btn"
+              class="text-xs font-semibold text-owl-royal hover:text-owl-navy underline cursor-pointer"
+            >
+              Tutup Rekap
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu Panduan & Filosofi Owl Singkat -->
+        <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-6">
+          <h3 class="text-base font-bold text-owl-navy flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-sky-100 text-owl-deep flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 14L24 20H40L46 14L44 24C47 28 48 33 48 39C48 49 41 56 32 56C23 56 16 49 16 39C16 33 17 28 20 24L18 14Z" fill="#1E3A8A"/>
+                <circle cx="25.5" cy="30" r="5.5" fill="#E0F2FE"/>
+                <circle cx="38.5" cy="30" r="5.5" fill="#E0F2FE"/>
+                <circle cx="25.5" cy="30" r="2.2" fill="#0F172A"/>
+                <circle cx="38.5" cy="30" r="2.2" fill="#0F172A"/>
+                <path d="M32 34L29.5 38L32 41L34.5 38L32 34Z" fill="#38BDF8"/>
+              </svg>
+            </span>
+            Informasi Pendaftaran Pramuka
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="text-owl-royal font-bold">•</span>
+              <span><strong>Ekstrakurikuler Utama:</strong> Secara default diatur ke <em>Pramuka (Wajib/Reguler)</em> atau dapat disesuaikan dengan krida/peminatan yang dipilih.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-owl-royal font-bold">•</span>
+              <span><strong>Pilihan Cadangan:</strong> Dapat diisi ekstrakurikuler pendamping pilihan siswa di SMA Negeri 1 Lumajang.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-owl-royal font-bold">•</span>
+              <span><strong>Perlengkapan Latihan:</strong> Seragam Pramuka lengkap beserta hasduk/setangan leher saat latihan rutin hari Jumat.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-owl-royal font-bold">•</span>
+              <span><strong>Penyimpanan Data:</strong> Riwayat pendaftaran tersimpan otomatis di <code class="text-xs bg-sky-50 px-1.5 py-0.5 rounded text-owl-deep border border-sky-200">localStorage</code> browser Anda.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Riwayat / Daftar Pendaftar (localStorage) -->
+    <section id="riwayat-pendaftar" class="bg-white rounded-2xl shadow-sm border border-blue-100 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-xl sm:text-2xl font-bold text-owl-navy">Daftar Pendaftar Ekstrakurikuler Pramuka</h2>
+            <span id="total-pendaftar-badge" class="px-3 py-0.5 text-xs font-bold bg-sky-100 text-owl-deep border border-sky-300 rounded-full">
+              0 Siswa
+            </span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">
+            Data pendaftar sementara yang tersimpan di browser perangkat ini.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="reset-all-btn"
+          class="hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer self-start sm:self-auto"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          Reset Semua Data
+        </button>
+      </div>
+
+      <!-- Empty State saat belum ada data -->
+      <div id="empty-history" class="text-center py-12 px-4 bg-owl-ice/60 rounded-xl border border-dashed border-sky-300">
+        <div class="mx-auto w-12 h-12 rounded-full bg-sky-100 text-owl-deep flex items-center justify-center mb-3">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 14L24 20H40L46 14L44 24C47 28 48 33 48 39C48 49 41 56 32 56C23 56 16 49 16 39C16 33 17 28 20 24L18 14Z" fill="#1E3A8A"/>
+            <circle cx="25.5" cy="30" r="5.5" fill="#E0F2FE"/>
+            <circle cx="38.5" cy="30" r="5.5" fill="#E0F2FE"/>
+            <circle cx="25.5" cy="30" r="2.2" fill="#0F172A"/>
+            <circle cx="38.5" cy="30" r="2.2" fill="#0F172A"/>
+            <path d="M32 34L29.5 38L32 41L34.5 38L32 34Z" fill="#38BDF8"/>
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-owl-navy">Belum ada data pendaftar</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+          Silakan lengkapi formulir pendaftaran di atas untuk menambahkan data anggota baru Pramuka SMA Negeri 1 Lumajang.
+        </p>
+      </div>
+
+      <!-- Tabel Responsif Riwayat Pendaftar -->
+      <div id="table-wrapper" class="hidden overflow-x-auto rounded-xl border border-blue-100">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-owl-navy text-sky-100 text-xs font-bold uppercase tracking-wider">
+              <th class="py-3.5 px-4">No</th>
+              <th class="py-3.5 px-4">Nama & Kelas</th>
+              <th class="py-3.5 px-4">NIS & No. HP</th>
+              <th class="py-3.5 px-4">Ekskul Utama & Cadangan</th>
+              <th class="py-3.5 px-4">Alasan Bergabung</th>
+              <th class="py-3.5 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body" class="divide-y divide-slate-200 text-sm bg-white">
+            <!-- Baris data dirender oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-owl-navy text-slate-300 border-t-4 border-sky-400 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="font-semibold text-white flex items-center gap-2">
+        <span>🦉</span>
+        <span>© 2026 Ekstrakurikuler Pramuka — SMA Negeri 1 Lumajang</span>
+      </p>
+      <p class="text-sky-300">Ikhlas Bakti Bina Bangsa Berbudi Bawa Laksana</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Vanilla -->
+  <script>
+    /**
+     * Kunci penyimpanan localStorage khusus Pramuka SMAN 1 Lumajang
+     */
+    const STORAGE_KEY = 'pendaftaran_pramuka_sman1_lumajang_v1';
+
+    /**
+     * Daftar Opsi Peminatan / Jalur Pramuka (Kartu Interaktif & Dropdown Utama)
+     */
+    const PRAMUKA_OPTIONS = [
+      {
+        id: 'reguler',
+        value: 'Pramuka (Wajib/Reguler)',
+        judul: 'Pramuka (Wajib/Reguler)',
+        jadwal: '-',
+        keterangan: 'Pembinaan Dasar Kepramukaan Penegak',
+        deskripsi: 'Program kepramukaan inti bagi seluruh siswa untuk melatih kemandirian, tali-temali, PBB, dan kepanduan.',
+        icon: '🦉'
+      },
+      {
+        id: 'dewan-ambalan',
+        value: 'Pramuka - Inti / Dewan Ambalan',
+        judul: 'Inti / Dewan Ambalan',
+        jadwal: '-',
+        keterangan: 'Kepemimpinan & Manajemen Kegiatan',
+        deskripsi: 'Fokus pada kepemimpinan organisasi ambalan, perencanaan perkemahan, dan pengabdian masyarakat.',
+        icon: '🏕️'
+      },
+      {
+        id: 'saka-bhakti',
+        value: 'Pramuka - Krida Kesehatan & SAR',
+        judul: 'Krida Kesehatan & SAR',
+        jadwal: '-',
+        keterangan: 'Pertolongan Pertama & Siaga Bencana',
+        deskripsi: 'Keterampilan P3K, navigasi darat, pertolongan pertama gawat darurat, dan tanggap bencana.',
+        icon: '🧭'
+      },
+      {
+        id: 'pioneering-seni',
+        value: 'Pramuka - Pioneering & Seni Budaya',
+        judul: 'Pioneering & Seni Budaya',
+        jadwal: '-',
+        keterangan: 'Konstruksi Tongkat & Kreativitas',
+        deskripsi: 'Pengembangan teknik pioneering tingkat lanjut, semaphore dance, yel-yel, dan lomba kepramukaan.',
+        icon: '🪢'
+      }
+    ];
+
+    /**
+     * State aplikasi
+     */
+    let daftarPendaftar = [];
+    let selectedOptionValue = 'Pramuka (Wajib/Reguler)';
+    let pendingModalAction = null;
+
+    // Referensi Elemen DOM
+    const kridaGrid = document.getElementById('krida-grid');
+    const selectedBadgeInfo = document.getElementById('selected-badge-info');
+    const form = document.getElementById('registration-form');
+    const inputNama = document.getElementById('nama');
+    const inputKelas = document.getElementById('kelas');
+    const inputNis = document.getElementById('nis');
+    const inputNoHp = document.getElementById('noHp');
+    const selectUtama = document.getElementById('ekskulUtama');
+    const selectCadangan = document.getElementById('ekskulCadangan');
+    const inputAlasan = document.getElementById('alasan');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    const successSummaryBox = document.getElementById('success-summary-box');
+    const summaryDetails = document.getElementById('summary-details');
+    const closeSummaryBtn = document.getElementById('close-summary-btn');
+
+    const totalPendaftarBadge = document.getElementById('total-pendaftar-badge');
+    const emptyHistory = document.getElementById('empty-history');
+    const tableWrapper = document.getElementById('table-wrapper');
+    const historyTableBody = document.getElementById('history-table-body');
+    const resetAllBtn = document.getElementById('reset-all-btn');
+
+    const confirmModal = document.getElementById('confirm-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalCancelBtn = document.getElementById('modal-cancel-btn');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+
+    /**
+     * Menampilkan Notifikasi Toast (pengganti alert)
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = type === 'error'
+        ? 'bg-rose-700 text-white border-rose-800'
+        : type === 'info'
+        ? 'bg-owl-navy text-sky-100 border-sky-400'
+        : 'bg-owl-deep text-white border-sky-400';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-0 opacity-100 ${styles}`;
+      toast.innerHTML = `
+        <span class="shrink-0 text-base">${type === 'error' ? '⚠️' : type === 'info' ? '🦉' : '✅'}</span>
+        <span class="leading-snug">${escapeHTML(message)}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    /**
+     * Membuka Modal Konfirmasi Kustom
+     */
+    function openConfirmModal(title, message, onConfirm) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      pendingModalAction = onConfirm;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    /**
+     * Menutup Modal Konfirmasi
+     */
+    function closeConfirmModal() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      pendingModalAction = null;
+    }
+
+    /**
+     * Mencegah XSS saat menampilkan input pengguna di HTML
+     */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Inisialisasi Dropdown Pilihan Ekstrakurikuler Utama
+     */
+    function initDropdownUtama() {
+      selectUtama.innerHTML = '';
+      PRAMUKA_OPTIONS.forEach((opt) => {
+        const optionEl = document.createElement('option');
+        optionEl.value = opt.value;
+        optionEl.textContent = opt.value;
+        if (opt.value === selectedOptionValue) {
+          optionEl.selected = true;
+        }
+        selectUtama.appendChild(optionEl);
+      });
+    }
+
+    /**
+     * Render Kartu Peminatan Pramuka
+     */
+    function renderKridaCards() {
+      kridaGrid.innerHTML = '';
+
+      PRAMUKA_OPTIONS.forEach((item) => {
+        const isSelected = selectedOptionValue === item.value;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left p-5 rounded-2xl border-2 transition-all duration-200 flex flex-col justify-between cursor-pointer ${
+          isSelected
+            ? 'bg-sky-50/95 border-owl-royal shadow-md ring-2 ring-blue-500/20'
+            : 'bg-white border-slate-200 hover:border-sky-400 hover:shadow-sm'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${
+                isSelected ? 'bg-owl-deep text-sky-300' : 'bg-owl-ice text-owl-deep'
+              }">
+                ${item.icon}
+              </span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                isSelected
+                  ? 'bg-owl-royal text-white'
+                  : 'bg-slate-100 text-slate-600'
+              }">
+                ${isSelected ? '✓ Terpilih' : 'Klik Pilih'}
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-owl-navy leading-snug">${escapeHTML(item.judul)}</h3>
+            <p class="text-xs font-semibold text-owl-royal mt-1">${escapeHTML(item.keterangan)}</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHTML(item.deskripsi)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <span>🕒</span>
+            <span>${escapeHTML(item.jadwal)}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          selectedOptionValue = item.value;
+          selectUtama.value = item.value;
+          selectedBadgeInfo.textContent = `Terpilih: ${item.value}`;
+          clearFieldError('ekskulUtama');
+          renderKridaCards();
+          showToast(`Pilihan utama diatur ke "${item.value}"`, 'info');
+          document.getElementById('form-pendaftaran').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        kridaGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Menampilkan pesan error spesifik pada field
+     */
+    function setFieldError(fieldName, message) {
+      const inputEl = document.getElementById(fieldName);
+      const errorEl = document.getElementById(`error-${fieldName}`);
+      if (inputEl) {
+        inputEl.classList.add('border-rose-500', 'bg-rose-50/40');
+        inputEl.classList.remove('border-slate-300');
+      }
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Menghapus pesan error pada field
+     */
+    function clearFieldError(fieldName) {
+      const inputEl = document.getElementById(fieldName);
+      const errorEl = document.getElementById(`error-${fieldName}`);
+      if (inputEl) {
+        inputEl.classList.remove('border-rose-500', 'bg-rose-50/40');
+        inputEl.classList.add('border-slate-300');
+      }
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Membersihkan semua error validasi
+     */
+    function clearAllErrors() {
+      ['nama', 'kelas', 'nis', 'noHp', 'ekskulUtama', 'ekskulCadangan', 'alasan'].forEach(clearFieldError);
+    }
+
+    /**
+     * Validasi Form Lengkap
+     */
+    function validateForm() {
+      clearAllErrors();
+      let isValid = true;
+
+      const nama = inputNama.value.trim();
+      const kelas = inputKelas.value.trim();
+      const nis = inputNis.value.trim();
+      const noHp = inputNoHp.value.trim().replace(/[\s-]/g, '');
+      const ekskulUtama = selectUtama.value.trim();
+      const ekskulCadangan = selectCadangan.value.trim();
+      const alasan = inputAlasan.value.trim();
+
+      // 1. Validasi Nama Siswa
+      if (!nama) {
+        setFieldError('nama', 'Nama lengkap siswa wajib diisi.');
+        isValid = false;
+      } else if (nama.length < 3) {
+        setFieldError('nama', 'Nama siswa minimal terdiri dari 3 karakter.');
+        isValid = false;
+      }
+
+      // 2. Validasi Kelas
+      if (!kelas) {
+        setFieldError('kelas', 'Kelas wajib diisi (contoh: X-1, XI-3, XII-2).');
+        isValid = false;
+      }
+
+      // 3. Validasi NIS (wajib & hanya angka)
+      if (!nis) {
+        setFieldError('nis', 'NIS (Nomor Induk Siswa) wajib diisi.');
+        isValid = false;
+      } else if (!/^\d+$/.test(nis)) {
+        setFieldError('nis', 'NIS hanya boleh berisi angka tanpa spasi atau huruf.');
+        isValid = false;
+      } else if (nis.length < 4 || nis.length > 15) {
+        setFieldError('nis', 'Panjang NIS harus antara 4 hingga 15 digit angka.');
+        isValid = false;
+      }
+
+      // 4. Validasi No. HP Indonesia (10-14 digit, awalan 08 atau 62 / +62)
+      const normalizedHp = noHp.startsWith('+62') ? '62' + noHp.slice(3) : noHp;
+      if (!noHp) {
+        setFieldError('noHp', 'Nomor HP / WhatsApp wajib diisi.');
+        isValid = false;
+      } else if (!/^(08|628)\d{8,12}$/.test(normalizedHp)) {
+        setFieldError('noHp', 'Format No. HP tidak valid. Gunakan awalan 08 atau 62 (10–14 digit angka).');
+        isValid = false;
+      }
+
+      // 5. Validasi Pilihan Ekstrakurikuler Utama
+      if (!ekskulUtama) {
+        setFieldError('ekskulUtama', 'Silakan pilih ekstrakurikuler utama.');
+        isValid = false;
+      }
+
+      // 6. Validasi Pilihan Cadangan (tidak boleh sama persis dengan utama)
+      if (ekskulCadangan && ekskulCadangan !== 'Tidak Ada' && ekskulCadangan === ekskulUtama) {
+        setFieldError('ekskulCadangan', 'Pilihan cadangan tidak boleh sama dengan pilihan utama.');
+        isValid = false;
+      }
+
+      // 7. Validasi Alasan Singkat
+      if (!alasan) {
+        setFieldError('alasan', 'Alasan singkat bergabung wajib diisi.');
+        isValid = false;
+      } else if (alasan.length < 10) {
+        setFieldError('alasan', 'Tuliskan alasan minimal 10 karakter agar lebih jelas.');
+        isValid = false;
+      }
+
+      return {
+        isValid,
+        data: {
+          id: 'PRM-' + Date.now(),
+          nama,
+          kelas: kelas.toUpperCase(),
+          nis,
+          noHp: normalizedHp,
+          ekskulUtama,
+          ekskulCadangan: ekskulCadangan || 'Tidak Ada',
+          alasan,
+          waktuDaftar: new Date().toLocaleString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          })
+        }
+      };
+    }
+
+    /**
+     * Menampilkan Kartu/Kotak Rekap Pendaftaran Sukses
+     */
+    function showSuccessSummary(data) {
+      summaryDetails.innerHTML = `
+        <div class="flex justify-between gap-2 border-b border-slate-100 pb-2">
+          <span class="text-slate-500">No. Registrasi</span>
+          <span class="font-mono font-bold text-owl-deep">${escapeHTML(data.id)}</span>
+        </div>
+        <div class="flex justify-between gap-2 border-b border-slate-100 pb-2">
+          <span class="text-slate-500">Nama Siswa</span>
+          <span class="font-bold text-slate-900 text-right">${escapeHTML(data.nama)}</span>
+        </div>
+        <div class="flex justify-between gap-2 border-b border-slate-100 pb-2">
+          <span class="text-slate-500">Kelas / NIS</span>
+          <span class="font-semibold text-slate-800 text-right">${escapeHTML(data.kelas)} • ${escapeHTML(data.nis)}</span>
+        </div>
+        <div class="flex justify-between gap-2 border-b border-slate-100 pb-2">
+          <span class="text-slate-500">No. HP / WA</span>
+          <span class="font-semibold text-slate-800 text-right">${escapeHTML(data.noHp)}</span>
+        </div>
+        <div class="flex justify-between gap-2 border-b border-slate-100 pb-2">
+          <span class="text-slate-500">Pilihan Utama</span>
+          <span class="font-bold text-owl-royal text-right">${escapeHTML(data.ekskulUtama)}</span>
+        </div>
+        <div class="flex justify-between gap-2 border-b border-slate-100 pb-2">
+          <span class="text-slate-500">Pilihan Cadangan</span>
+          <span class="font-medium text-slate-700 text-right">${escapeHTML(data.ekskulCadangan)}</span>
+        </div>
+        <div class="pt-1">
+          <span class="text-slate-500 block mb-1">Alasan Bergabung:</span>
+          <p class="text-xs text-slate-700 bg-sky-50/70 p-2.5 rounded-lg border border-sky-200 italic">"${escapeHTML(data.alasan)}"</p>
+        </div>
+      `;
+
+      successSummaryBox.classList.remove('hidden');
+      successSummaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Memuat data riwayat dari localStorage
+     */
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        daftarPendaftar = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(daftarPendaftar)) daftarPendaftar = [];
+      } catch (err) {
+        console.error('Gagal membaca localStorage:', err);
+        daftarPendaftar = [];
+      }
+    }
+
+    /**
+     * Menyimpan data riwayat ke localStorage
+     */
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarPendaftar));
+      } catch (err) {
+        console.error('Gagal menyimpan ke localStorage:', err);
+        showToast('Gagal menyimpan riwayat ke browser.', 'error');
+      }
+    }
+
+    /**
+     * Render Tabel Riwayat Pendaftar
+     */
+    function renderHistoryTable() {
+      const total = daftarPendaftar.length;
+      totalPendaftarBadge.textContent = `${total} Siswa`;
+
+      if (total === 0) {
+        emptyHistory.classList.remove('hidden');
+        tableWrapper.classList.add('hidden');
+        resetAllBtn.classList.add('hidden');
+        historyTableBody.innerHTML = '';
+        return;
+      }
+
+      emptyHistory.classList.add('hidden');
+      tableWrapper.classList.remove('hidden');
+      resetAllBtn.classList.remove('hidden');
+
+      historyTableBody.innerHTML = '';
+
+      daftarPendaftar.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-sky-50/50 transition';
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-semibold text-slate-500 align-top">${index + 1}</td>
+          <td class="py-3.5 px-4 align-top">
+            <div class="font-bold text-slate-900">${escapeHTML(item.nama)}</div>
+            <div class="inline-block mt-1 px-2 py-0.5 text-xs font-semibold rounded-md bg-owl-ice text-owl-deep border border-sky-200">
+              Kelas ${escapeHTML(item.kelas)}
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">${escapeHTML(item.waktuDaftar)}</div>
+          </td>
+          <td class="py-3.5 px-4 align-top">
+            <div class="text-xs font-semibold text-slate-700">NIS: <span class="font-mono">${escapeHTML(item.nis)}</span></div>
+            <div class="text-xs text-slate-600 mt-1">📱 ${escapeHTML(item.noHp)}</div>
+          </td>
+          <td class="py-3.5 px-4 align-top">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-owl-navy border border-sky-300">
+              🦉 ${escapeHTML(item.ekskulUtama)}
+            </span>
+            <div class="text-xs text-slate-500 mt-1.5">
+              Cadangan: <span class="font-medium text-slate-700">${escapeHTML(item.ekskulCadangan)}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 align-top max-w-xs">
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHTML(item.alasan)}</p>
+          </td>
+          <td class="py-3.5 px-4 align-top text-center">
+            <button
+              type="button"
+              data-id="${escapeHTML(item.id)}"
+              class="delete-item-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer"
+              title="Hapus pendaftar ini"
+            >
+              🗑️ Hapus
+            </button>
+          </td>
+        `;
+
+        historyTableBody.appendChild(tr);
+      });
+
+      // Pasang event listener tombol hapus per item
+      document.querySelectorAll('.delete-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-id');
+          const targetItem = daftarPendaftar.find((p) => p.id === targetId);
+          if (!targetItem) return;
+
+          openConfirmModal(
+            'Hapus Data Pendaftar?',
+            `Apakah Anda yakin ingin menghapus data pendaftaran atas nama "${targetItem.nama}" (${targetItem.kelas})?`,
+            () => {
+              daftarPendaftar = daftarPendaftar.filter((p) => p.id !== targetId);
+              saveToLocalStorage();
+              renderHistoryTable();
+              showToast(`Data pendaftaran "${targetItem.nama}" berhasil dihapus.`, 'info');
+            }
+          );
+        });
+      });
+    }
+
+    /**
+     * Event Listeners Utama
+     */
+    // Sinkronisasi dropdown utama dengan kartu pilihan
+    selectUtama.addEventListener('change', (e) => {
+      selectedOptionValue = e.target.value;
+      selectedBadgeInfo.textContent = `Terpilih: ${selectedOptionValue}`;
+      clearFieldError('ekskulUtama');
+      renderKridaCards();
+    });
+
+    // Hapus error saat pengguna mulai mengetik ulang
+    [inputNama, inputKelas, inputNis, inputNoHp, inputAlasan].forEach((el) => {
+      el.addEventListener('input', () => clearFieldError(el.id));
+    });
+    selectCadangan.addEventListener('change', () => clearFieldError('ekskulCadangan'));
+
+    // Submit Form Pendaftaran
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const { isValid, data } = validateForm();
+      if (!isValid) {
+        showToast('Mohon periksa kembali kolom yang masih belum sesuai.', 'error');
+        return;
+      }
+
+      // Simpan ke array & localStorage
+      daftarPendaftar.unshift(data);
+      saveToLocalStorage();
+      renderHistoryTable();
+
+      // Tampilkan rekap sukses & notifikasi
+      showSuccessSummary(data);
+      showToast(`Pendaftaran ${data.nama} berhasil disimpan!`, 'success');
+
+      // Reset form namun pertahankan pilihan utama default
+      form.reset();
+      selectedOptionValue = 'Pramuka (Wajib/Reguler)';
+      selectUtama.value = selectedOptionValue;
+      selectedBadgeInfo.textContent = `Terpilih: ${selectedOptionValue}`;
+      renderKridaCards();
+    });
+
+    // Tombol Reset Form
+    resetFormBtn.addEventListener('click', () => {
+      form.reset();
+      clearAllErrors();
+      selectedOptionValue = 'Pramuka (Wajib/Reguler)';
+      selectUtama.value = selectedOptionValue;
+      selectedBadgeInfo.textContent = `Terpilih: ${selectedOptionValue}`;
+      renderKridaCards();
+      showToast('Formulir telah dibersihkan.', 'info');
+    });
+
+    // Tutup Kotak Ringkasan
+    closeSummaryBtn.addEventListener('click', () => {
+      successSummaryBox.classList.add('hidden');
+    });
+
+    // Tombol Reset Semua Data di localStorage
+    resetAllBtn.addEventListener('click', () => {
+      openConfirmModal(
+        'Reset Semua Riwayat Pendaftaran?',
+        'Seluruh data pendaftar Pramuka SMA Negeri 1 Lumajang yang tersimpan di browser ini akan dihapus permanen. Lanjutkan?',
+        () => {
+          daftarPendaftar = [];
+          saveToLocalStorage();
+          renderHistoryTable();
+          successSummaryBox.classList.add('hidden');
+          showToast('Seluruh riwayat pendaftaran berhasil direset.', 'info');
+        }
+      );
+    });
+
+    // Event Listener Modal Konfirmasi
+    modalCancelBtn.addEventListener('click', closeConfirmModal);
+    modalConfirmBtn.addEventListener('click', () => {
+      if (typeof pendingModalAction === 'function') {
+        pendingModalAction();
+      }
+      closeConfirmModal();
+    });
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) closeConfirmModal();
+    });
+
+    // Inisialisasi Halaman Saat Dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      initDropdownUtama();
+      renderKridaCards();
+      loadFromLocalStorage();
+      renderHistoryTable();
+    });
+  </script>
+</body>
+</html>
